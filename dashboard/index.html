@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redrock · Two-Week Look-Ahead</title>
+<style>
+  :root {
+    --bg: #f6f5f2; --surface: #ffffff; --ink: #1f2937; --muted: #5b6470; --line: #e3e1dc; --accent: #9b1c1c;
+    --p1: #c0392b; --p2: #d9822b; --p3: #c9a227; --tr: #2f6fb0; --hd: #7b5ea7; --green: #4f8a4a;
+    --p1t: #f6d5d1; --p2t: #f8e2cc; --p3t: #f5ecc8; --trt: #d6e4f3; --hdt: #e3dbef;
+    --high: #b42318; --med: #b54708; --low: #667085;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14161a; --surface: #1d2025; --ink: #e8e6e3; --muted: #a0a7b1; --line: #30343b; --accent: #f2867b;
+      --p1: #e5675a; --p2: #e89a50; --p3: #d9b84a; --tr: #5d97d3; --hd: #a68bd0; --green: #79b672;
+      --p1t: #4a2521; --p2t: #4a3420; --p3t: #443b1d; --trt: #1f3550; --hdt: #352b47;
+      --high: #f97066; --med: #fdb022; --low: #98a2b3;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 -apple-system, "Segoe UI", Calibri, Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+  header { padding: 20px 28px 12px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-end; justify-content: space-between; }
+  h1 { margin: 0; font-size: 22px; letter-spacing: -0.01em; }
+  .sub { color: var(--accent); font-weight: 600; margin-top: 2px; }
+  .sync { color: var(--muted); font-size: 12.5px; display: flex; align-items: center; gap: 8px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 25%, transparent); }
+  .dot.stale { background: var(--med); }
+  .flash { animation: flash 1.6s ease-out; }
+  @keyframes flash { from { background: color-mix(in srgb, var(--p3) 35%, transparent); } to { background: transparent; } }
+  main { padding: 0 28px 40px; display: grid; gap: 18px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .tile { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .tile .k { color: var(--muted); font-size: 12px; }
+  .tile .v { font-size: 30px; font-weight: 700; line-height: 1.1; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .tile .s { color: var(--muted); font-size: 12px; }
+  .tile .d { font-size: 11.5px; color: var(--muted); margin-top: 2px; min-height: 1em; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  .card h2 { margin: 0 0 4px; font-size: 16px; }
+  .card .hint { color: var(--muted); font-size: 12.5px; margin: 0 0 10px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--ink); margin: 6px 0 4px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  #chart { width: 100%; height: 260px; display: block; }
+  #chart .grid line { stroke: var(--line); }
+  #chart text { fill: var(--muted); font-size: 11px; }
+  #chart .bar:hover { opacity: .85; }
+  .tip { position: fixed; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--line);
+         box-shadow: 0 6px 20px rgba(0,0,0,.15); border-radius: 8px; padding: 8px 10px; font-size: 12.5px; display: none; z-index: 10; min-width: 160px; }
+  .tip b { display: block; margin-bottom: 4px; }
+  .tip .row { display: flex; justify-content: space-between; gap: 14px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 1000px) { .two { grid-template-columns: 1fr; } }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; font-weight: 600; color: var(--muted); font-size: 12px; border-bottom: 1px solid var(--line); padding: 6px 8px; }
+  .nw { white-space: nowrap; }
+  td { border-bottom: 1px solid var(--line); padding: 7px 8px; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  .pill { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
+  .sev-High { color: var(--high); background: color-mix(in srgb, var(--high) 14%, transparent); }
+  .sev-Medium { color: var(--med); background: color-mix(in srgb, var(--med) 14%, transparent); }
+  .sev-Low { color: var(--low); background: color-mix(in srgb, var(--low) 14%, transparent); }
+  .tier { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 4px; color: var(--ink); }
+  .t-P1 { background: var(--p1t); box-shadow: inset 3px 0 var(--p1); } .t-P2 { background: var(--p2t); box-shadow: inset 3px 0 var(--p2); }
+  .t-P3 { background: var(--p3t); box-shadow: inset 3px 0 var(--p3); } .t-TR { background: var(--trt); box-shadow: inset 3px 0 var(--tr); }
+  .t-HD { background: var(--hdt); box-shadow: inset 3px 0 var(--hd); }
+  .muted { color: var(--muted); }
+  .filters { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+  .filters button { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 3px 11px; font-size: 12.5px; cursor: pointer; }
+  .filters button[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+  .trips { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+  .trip { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .trip h3 { margin: 0; font-size: 15px; display: flex; justify-content: space-between; gap: 8px; }
+  .trip .when { color: var(--muted); font-size: 12.5px; margin-bottom: 8px; }
+  .seg { display: flex; gap: 8px; font-size: 12.5px; padding: 3px 0; }
+  .seg .ok { color: var(--green); font-weight: 700; } .seg .no { color: var(--high); font-weight: 700; }
+  .status-ok { color: var(--green); } .status-bad { color: var(--high); } .status-check { color: var(--med); }
+  details summary { cursor: pointer; color: var(--muted); font-size: 12.5px; margin-top: 8px; }
+  .empty { color: var(--muted); font-style: italic; padding: 6px 0; }
+  footer { color: var(--muted); font-size: 12px; padding: 0 28px 24px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Two-Week Calendar Look-Ahead</h1>
+    <div class="sub" id="who">Loading…</div>
+  </div>
+  <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><a href="data/Lookahead_latest.docx" style="color:var(--accent);font-size:13px;font-weight:600">Download Word report</a><div class="sync" id="sync"><span class="dot" id="dot"></span><span id="synctext">Connecting…</span></div></div>
+</header>
+
+<main>
+  <section class="tiles" id="tiles" aria-label="Summary"></section>
+
+  <section class="card">
+    <h2>Meeting load by day</h2>
+    <p class="hint">Hours booked per day, by priority tier. The number above a bar is how many overlaps that day has; a city label means Elena is travelling.</p>
+    <div class="legend" id="legend"></div>
+    <svg id="chart" role="img" aria-label="Stacked bar chart of booked hours per day by tier"></svg>
+    <details><summary>Show as a table</summary><div id="charttable"></div></details>
+  </section>
+
+  <section class="card">
+    <h2>Action list</h2>
+    <p class="hint">Everything the EA needs to do, most urgent first.</p>
+    <div class="filters" id="sevfilter"></div>
+    <div id="actions"></div>
+  </section>
+
+  <div class="two">
+    <section class="card">
+      <h2>Decisions only Elena can make</h2>
+      <p class="hint">Can't-miss meetings that clash with another P1, a flight or a trip.</p>
+      <div id="decisions"></div>
+    </section>
+    <section class="card">
+      <h2>What can be missed, and who covers</h2>
+      <p class="hint">Meetings Elena can skip under the delegation rules, with the named cover.</p>
+      <div id="canmiss"></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>Recurring meetings pushed or dropped</h2>
+    <p class="hint">Each series compared with its rule in the Recurring Register.</p>
+    <div id="recurring"></div>
+  </section>
+
+  <section class="card">
+    <h2>Travel: booked vs. missing</h2>
+    <p class="hint">Every trip needs a car each way to and from both airports, a hotel each night, and a return flight.</p>
+    <div class="trips" id="trips"></div>
+  </section>
+</main>
+<footer id="foot"></footer>
+<div class="tip" id="tip"></div>
+
+<script>
+const POLL_MS = 60_000;
+const TIERS = [["P1", "P1 Can't miss", "--p1"], ["P2", "P2 Delegate OK", "--p2"], ["P3", "P3 Schedule over", "--p3"],
+               ["HD", "Heads-down", "--hd"], ["TR", "Travel", "--tr"]];
+let current = null, previous = null, sevFilter = "All", lastOk = null;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const tier = (p) => `<span class="tier t-${esc(p)}">${esc(p)}</span>`;
+const sev = (s) => `<span class="pill sev-${esc(s)}">${esc(s)}</span>`;
+const table = (head, rows) => rows.length
+  ? `<table><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table>`
+  : `<div class="empty">Nothing here this window.</div>`;
+
+async function load() {
+  try {
+    const [r, h] = await Promise.all([
+      fetch(`data/lookahead.json?t=${Date.now()}`, { cache: "no-store" }).then((x) => x.json()),
+      fetch(`data/history.json?t=${Date.now()}`, { cache: "no-store" }).then((x) => x.ok ? x.json() : []).catch(() => []),
+    ]);
+    lastOk = new Date();
+    const changed = !current || current.meta.generated_at !== r.meta.generated_at;
+    if (changed) {
+      previous = h.length > 1 ? h[h.length - 2] : null;
+      const first = !current;
+      current = r;
+      render();
+      if (!first) document.querySelector("main").classList.add("flash");
+      setTimeout(() => document.querySelector("main").classList.remove("flash"), 1700);
+    }
+    syncText();
+  } catch (e) {
+    $("dot").classList.add("stale");
+    $("synctext").textContent = "Can't reach the data file; retrying in 60s";
+  }
+}
+
+function syncText() {
+  const g = new Date(current.meta.generated_at);
+  $("dot").classList.toggle("stale", (Date.now() - g) > 2 * 3600_000);
+  $("synctext").textContent = `Data from ${g.toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}` +
+    ` · checked ${lastOk.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })} · refreshes every minute`;
+}
+
+function render() {
+  const r = current, s = r.summary, m = r.meta;
+  $("who").textContent = `${m.executive} · ${m.window_label}`;
+  const delta = (k) => {
+    if (!previous || previous[k] === undefined) return "";
+    const d = s[k] - previous[k];
+    return d === 0 ? "no change since last sync" : `${d > 0 ? "+" : ""}${d} since last sync`;
+  };
+  const tiles = [
+    ["Meetings", s.meetings, `${s.meeting_hours} hrs booked`, "meetings"],
+    ["Conflicts", s.conflicts, `${s.can_miss} can be missed`, "conflicts"],
+    ["Elena decides", s.needs_elena, "raise today", "needs_elena"],
+    ["High-priority actions", s.high_actions, "do these first", "high_actions"],
+    ["Recurring pushed", s.recurring_pushed, `${s.recurring_dropped} dropped`, "recurring_pushed"],
+    ["Travel gaps", s.travel_gaps, `across ${s.trips} trips`, "travel_gaps"],
+  ];
+  $("tiles").innerHTML = tiles.map(([k, v, sub, key]) =>
+    `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${sub}</div><div class="d">${delta(key)}</div></div>`).join("");
+
+  $("legend").innerHTML = TIERS.map(([t, l, c]) => `<span><i class="sw" style="background:var(${c})"></i>${l}</span>`).join("");
+  drawChart(r.daily);
+  $("charttable").innerHTML = table(["Day", ...TIERS.map((t) => t[0] + " hrs"), "Meetings", "Overlaps", "Away"],
+    r.daily.map((d) => `<tr><td>${esc(d.label)}</td>${TIERS.map(([t]) => `<td>${d.hours[t]}</td>`).join("")}<td>${d.meetings}</td><td>${d.conflicts}</td><td>${esc(d.away || "")}</td></tr>`));
+
+  const sevs = ["All", "High", "Medium", "Low"];
+  $("sevfilter").innerHTML = sevs.map((v) => {
+    const n = v === "All" ? r.actions.length : r.actions.filter((a) => a.severity === v).length;
+    return `<button aria-pressed="${v === sevFilter}" data-sev="${v}">${v} · ${n}</button>`;
+  }).join("");
+  $("sevfilter").querySelectorAll("button").forEach((b) => b.onclick = () => { sevFilter = b.dataset.sev; render(); });
+  const acts = r.actions.filter((a) => sevFilter === "All" || a.severity === sevFilter);
+  $("actions").innerHTML = table(["Severity", "Date", "Area", "Item", "What to do", "Owner"],
+    acts.map((a) => `<tr><td>${sev(a.severity)}</td><td class="nw">${fmtDate(a.date)}</td><td>${esc(a.area)}</td><td>${esc(a.item)}</td><td>${esc(a.action)}</td><td>${esc(a.owner)}</td></tr>`));
+
+  $("decisions").innerHTML = table(["Day", "Can't-miss meeting", "Clashes with", "Recommended move"],
+    r.decisions.map((d) => `<tr><td class="nw">${esc(d.day)}</td><td>${esc(d.meeting)}</td><td>${esc(d.clash)}</td><td>${esc(d.action)}</td></tr>`));
+
+  $("canmiss").innerHTML = table(["Meeting", "Loses the slot to", "Cover", "Rule"],
+    r.can_miss.map((c) => `<tr><td>${tier(c.event.priority)} ${esc(c.event.day)} ${esc(c.event.start)}<br>${esc(c.event.topic)} <span class="muted">(${esc(c.event.entity)})</span></td>` +
+      `<td>${esc(c.because_of)}</td><td><b>${esc(c.cover || "Written update")}</b><br><span class="muted">${esc(c.action)}</span></td><td>${esc(c.rule_id)}</td></tr>`));
+
+  $("recurring").innerHTML = table(["Severity", "Meeting", "Should be", "Now", "Status", "What to do"],
+    r.recurring.map((x) => `<tr><td>${sev(x.severity)}</td><td>${tier(x.priority)} ${esc(x.subject.split(" | ")[3])} <span class="muted">${esc(x.series_id)}</span></td>` +
+      `<td>${esc(x.expected || "—")}</td><td>${esc(x.actual || "Not on calendar")}</td><td>${esc(x.status_label)}</td><td>${esc(x.action)}</td></tr>`));
+
+  $("trips").innerHTML = r.trips.length ? r.trips.map(tripCard).join("") : `<div class="empty">No trips in this window.</div>`;
+  $("foot").textContent = `Source: ${m.source} · data hash ${m.source_hash} · agent v${m.agent_version} · generated ${m.generated_at}`;
+}
+
+function fmtDate(iso) {
+  const d = new Date(iso + "T12:00:00");
+  return d.toLocaleDateString([], { weekday: "short", month: "short", day: "numeric" });
+}
+
+function tripCard(t) {
+  const cls = t.status === "Fully booked" ? "status-ok" : t.status === "Check" ? "status-check" : "status-bad";
+  const segs = t.segments.map((s) => `<div class="seg"><span class="ok" aria-label="booked">✓</span><span>${esc(s.day)} ${esc(s.start)} · ${esc(s.topic)}</span></div>`).join("");
+  const gaps = t.gaps.map((g) => `<div class="seg"><span class="no" aria-label="missing">✕</span><span>${sev(g.severity)} <b>${esc(g.label)}</b> · ${esc(g.detail)}<br><span class="muted">${esc(g.action)}</span></span></div>`).join("");
+  return `<div class="trip"><h3><span>${esc(t.destination)}</span><span class="${cls}">${esc(t.status)}</span></h3>` +
+    `<div class="when">${esc(t.depart_label)} → ${esc(t.return_label)} · ${esc(t.purpose)}</div>${segs}${gaps}</div>`;
+}
+
+function drawChart(days) {
+  const svg = $("chart"), W = svg.clientWidth || 900, H = 260, m = { t: 26, r: 8, b: 40, l: 34 };
+  const iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const totals = days.map((d) => TIERS.reduce((a, [t]) => a + d.hours[t], 0));
+  const max = Math.max(4, Math.ceil(Math.max(...totals) / 2) * 2);
+  const y = (v) => m.t + ih - (v / max) * ih;
+  const bw = Math.min(38, (iw / days.length) * 0.62), step = iw / days.length;
+  let out = `<g class="grid">`;
+  for (let v = 0; v <= max; v += 2) out += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}"/><text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end">${v}h</text>`;
+  out += `</g>`;
+  days.forEach((d, i) => {
+    const x = m.l + step * i + (step - bw) / 2;
+    let acc = 0;
+    const parts = TIERS.filter(([t]) => d.hours[t] > 0);
+    parts.forEach(([t, , c], j) => {
+      const h = (d.hours[t] / max) * ih, top = y(acc + d.hours[t]);
+      const last = j === parts.length - 1;
+      const gap = j > 0 ? 2 : 0;
+      out += last
+        ? `<path d="${roundTop(x, top, bw, Math.max(h - gap, 0.5), 4)}" fill="var(${c})"/>`
+        : `<rect x="${x}" y="${top}" width="${bw}" height="${Math.max(h - gap, 0.5)}" fill="var(${c})"/>`;
+      acc += d.hours[t];
+    });
+    out += `<rect class="bar" data-i="${i}" x="${m.l + step * i}" y="${m.t}" width="${step}" height="${ih}" fill="transparent"/>`;
+    const weekend = d.weekday === "Sat" || d.weekday === "Sun";
+    out += `<text x="${x + bw / 2}" y="${H - m.b + 15}" text-anchor="middle" ${weekend ? 'opacity=".6"' : ""}>${esc(d.label)}</text>`;
+    if (d.away) out += `<text x="${x + bw / 2}" y="${H - m.b + 29}" text-anchor="middle" style="fill:var(--tr);font-weight:600">${esc(d.away)}</text>`;
+    if (d.conflicts) out += `<text x="${x + bw / 2}" y="${y(totals[i]) - 6}" text-anchor="middle" style="fill:var(--ink);font-weight:700">${d.conflicts}</text>`;
+  });
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = out;
+  const tip = $("tip");
+  svg.querySelectorAll(".bar").forEach((b) => {
+    b.onmousemove = (e) => {
+      const d = days[+b.dataset.i];
+      tip.innerHTML = `<b>${esc(d.label)}${d.away ? " · in " + esc(d.away) : ""}</b>` +
+        TIERS.map(([t, l, c]) => `<div class="row"><span><i class="sw" style="background:var(${c})"></i> ${l}</span><span>${d.hours[t]}h</span></div>`).join("") +
+        `<div class="row"><span>Meetings</span><span>${d.meetings}</span></div><div class="row"><span>Overlaps</span><span>${d.conflicts}</span></div>`;
+      tip.style.display = "block";
+      tip.style.left = Math.min(e.clientX + 14, innerWidth - 220) + "px";
+      tip.style.top = e.clientY + 14 + "px";
+    };
+    b.onmouseleave = () => tip.style.display = "none";
+  });
+}
+
+function roundTop(x, y, w, h, r) {
+  r = Math.min(r, h, w / 2);
+  return `M${x},${y + h} V${y + r} Q${x},${y} ${x + r},${y} H${x + w - r} Q${x + w},${y} ${x + w},${y + r} V${y + h} Z`;
+}
+
+addEventListener("resize", () => current && drawChart(current.daily));
+load();
+setInterval(load, POLL_MS);
+setInterval(() => current && syncText(), 15_000);
+</script>
+</body>
+</html>

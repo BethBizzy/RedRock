@@ -1,0 +1,7 @@
+token,outlook_category,color,ea_meaning,attendance_rule,outlook_behavior,show_time_as
+P1,P1 Can't Miss (Red),Red,"Can't miss — decision forum, board, CEO 1:1, IC",Elena attends. Never scheduled over. Conflicts escalate to Elena same day.,High importance; no auto-decline; 1-day + 15-min reminders,Busy
+P2,P2 Can Miss - Delegate OK (Orange),Orange,Not a priority — can miss if a P1 conflicts,Attend by default; named delegate covers on conflict and sends summary within 24h.,Manual review; EA added as optional attendee,Busy
+P3,P3 Can Schedule Over (Mustard),Mustard/Yellow,"Can schedule over — informational, optional",EA may book over it without asking. Decline with written-update request.,Show as Tentative; auto-decline overlaps with P1,Tentative
+TR,TR Travel (Blue),Blue,"Travel time (flights, ground, hotel nights)",Fixed once booked. Only EA changes. Tallied monthly.,Show as Out of Office; 2-hr reminder for flights,Out of Office
+HD,HD Heads-Down (Purple),Purple,Protected focus time,Movable only for a P1; EA rebooks it the same week.,Busy; private-style 'do not book' location,Busy
+GREEN,Review Cadence (Green),Green,Governance flag: cadence or value under review (from Calendar Governance system),Applied in addition to P-tier. Reviewed at quarterly calendar audit.,Add review reminder,—

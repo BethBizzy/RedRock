@@ -1,0 +1,16 @@
+type_code,meaning,reporting_class
+1x1,One-on-one,1:1
+INT,Internal Redrock meeting,Internal
+ADM,Admin / EA,Internal
+PCO,Portfolio company operating meeting,Portfolio
+MBR,Monthly business review,Portfolio
+BRD,Board of directors,Portfolio
+SITE,Site visit,Portfolio
+DEAL,"New-deal work (diligence, lenders, mgmt presentations)",Deal
+EXT,"External (bankers, vendors, dinners)",External
+LP,Limited partner / investor,External
+HIRE,Portfolio executive candidate interview,External
+FOCUS,Heads-down block,Heads-Down
+FLT,Flight,Travel
+GND,Ground transport,Travel
+HTL,Hotel night (all-day),Travel

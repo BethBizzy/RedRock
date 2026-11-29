@@ -1,0 +1,21 @@
+trip_id,depart_date,return_date,destination,purpose,nights
+T01,2026-07-15,2026-07-16,Nashville,Board meeting,1
+T02,2026-07-21,2026-07-22,Austin,Board meeting,1
+T03,2026-07-22,2026-07-23,Minneapolis,Plant site visit,1
+T04,2026-07-29,2026-07-30,Cleveland,Ops deep dive,1
+T05,2026-08-05,2026-08-06,Austin,Leadership offsite,1
+T06,2026-08-11,2026-08-12,Cleveland,Board meeting,1
+T07,2026-08-24,2026-08-25,Houston,Board meeting,1
+T08,2026-09-02,2026-09-03,Chicago,LP meetings - Chicago,1
+T09,2026-09-07,2026-09-08,Charlotte,Board meeting,1
+T10,2026-09-16,2026-09-17,Minneapolis,Board meeting,1
+T11,2026-09-29,2026-09-30,Nashville,Add-on diligence site visit,1
+T12,2026-10-06,2026-10-08,San Francisco,PE Operating Partners Summit - San Francisco,2
+T13,2026-10-14,2026-10-15,Nashville,Board meeting,1
+T14,2026-10-27,2026-10-28,Austin,Board meeting,1
+T15,2026-11-04,2026-11-05,Charlotte,Warehouse automation review,1
+T16,2026-11-10,2026-11-11,Cleveland,Board meeting,1
+T17,2026-11-23,2026-11-24,Houston,Board meeting,1
+T18,2026-12-02,2026-12-03,Boston,LP annual meetings - Boston,1
+T19,2026-12-07,2026-12-08,Charlotte,Board meeting,1
+T20,2026-12-16,2026-12-17,Minneapolis,Board meeting,1

@@ -1,0 +1,12 @@
+change_id,action,match_date,match_subject,new_date,new_start,new_end,new_subject,new_location,new_description,why
+C01,move,12/8/2026,P1 | 1x1 | HALC | CEO 1:1 - Marcus Delaney | WKLY,12/11/2026,9:30:00 AM,10:15:00 AM,,,,Clashed with the Brightwater board in Charlotte; moved later in the same week (D3 compliant)
+C02,move,12/3/2026,P1 | 1x1 | BRWT | CEO 1:1 - Jonah Whitfield | WKLY,12/7/2026,3:00:00 PM,3:45:00 PM,,,,Clashed with LP annual meetings in Boston; pushed into the next week (breaks D3: reschedule same week)
+C03,move,12/2/2026,P2 | INT | REDR | Operating Partners Roundtable | WKLY,12/4/2026,2:00:00 PM,3:00:00 PM,,,,Moved off the Boston departure afternoon
+C04,delete,12/11/2026,P2 | PCO | HALC | CFO Cash & KPI Review | WKLY,,,,,,,Owen Patel cancelled this week and nobody rebooked it
+C05,delete,12/3/2026,P3 | INT | REDR | Portfolio CHRO Council | BIWK,,,,,,,Skipped for the Boston trip (P3; written update is fine)
+C06,delete,12/7/2026,TR | HTL | BRWT | Hotel - Charlotte (1 night) | ONE,,,,,,,Hotel never booked for the Charlotte board trip
+C07,delete,12/7/2026,TR | GND | BRWT | Car CLT to hotel - Charlotte | ONE,,,,,,,No car booked from CLT on arrival
+C08,delete,12/3/2026,TR | GND | REDR | Car LGA to home | ONE,,,,,,,No car booked home after the Boston return flight
+C09,add,,,12/13/2026,5:30:00 PM,7:45:00 PM,TR | FLT | HALC | LGA>BNA DL2611 | ONE,LaGuardia (LGA) -> BNA,[META] TripPurpose=Add-on site visit - Nashville; Destination=Nashville; Owner=Jordan Blake; Priority=TR,New Sunday flight for a Monday Halcyon add-on site visit; nothing else booked (no cars, hotel or return flight)
+C10,add,,,12/14/2026,9:00:00 AM,12:00:00 PM,P1 | SITE | HALC | Add-on Site Visit - Nashville | ONE,"Halcyon Health Systems HQ, Nashville",[META] Owner=Marcus Delaney; Priority=P1; Cadence=ONE; Trip=Nashville,The meeting the Sunday flight is for
+C11,add,,,12/10/2026,9:30:00 AM,10:30:00 AM,P2 | DEAL | REDR | Lender Meeting - Project Juniper | ONE,Microsoft Teams Meeting,[META] Owner=Isaac Novak; Priority=P2; Cadence=ONE,New lender call booked on top of the LP Advisory Committee

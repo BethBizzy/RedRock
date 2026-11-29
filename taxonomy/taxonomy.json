@@ -1,0 +1,118 @@
+{
+  "name": "Redrock calendar and email taxonomy",
+  "version": "1.0.0",
+  "updated": "2026-11-29",
+  "owner": "Executive Office (EA team)",
+  "notes": "Machine-readable registry. Every agent and skill reads codes from this file; nobody hard-codes them. Change it by pull request (see docs/TAXONOMY.md, section 9).",
+
+  "calendar_subject": {
+    "format": "TIER | TYPE | ENTITY | Topic | CADENCE",
+    "regex": "^(P1|P2|P3|TR|HD|OO) \\| ([A-Z0-9x]{2,5}) \\| ([A-Z]{4}) \\| ([^|]{1,60}?) \\| (WKLY|BIWK|MTHLY|QTR|ANNL|ONE)$",
+    "example": "P1 | BRD | HALC | Board of Directors Meeting | QTR"
+  },
+
+  "email_subject": {
+    "format": "TIER | ACTION | TYPE | ENTITY | Topic | DUE",
+    "regex": "^(?:(?:RE|FW|FWD):\\s*)*(P1|P2|P3|TR|HD|OO) \\| (DECIDE|APPROVE|ACT|REVIEW|SCHED|CONF|FYI) \\| ([A-Z0-9x]{2,5}) \\| ([A-Z]{4}) \\| ([^|]{1,60}?) \\| (DUE \\d{4}-\\d{2}-\\d{2}|NONE)$",
+    "reply_prefixes": ["RE:", "FW:", "FWD:"],
+    "example": "P1 | DECIDE | DEAL | REDR | Project Falcon - IC memo | DUE 2026-12-03"
+  },
+
+  "tiers": {
+    "P1": {"label": "Can't miss", "color": "Red", "outlook_category": "P1 Can't Miss (Red)", "email_sla_hours": 4},
+    "P2": {"label": "Can miss, delegate OK", "color": "Orange", "outlook_category": "P2 Can Miss - Delegate OK (Orange)", "email_sla_hours": 24},
+    "P3": {"label": "Can schedule over / informational", "color": "Mustard", "outlook_category": "P3 Can Schedule Over (Mustard)", "email_sla_hours": 72},
+    "TR": {"label": "Travel", "color": "Blue", "outlook_category": "TR Travel (Blue)", "email_sla_hours": 24},
+    "HD": {"label": "Heads-down focus", "color": "Purple", "outlook_category": "HD Heads-Down (Purple)", "email_sla_hours": null},
+    "OO": {"label": "Out of office / PTO", "color": "Gray", "outlook_category": "OO Out of Office (Gray)", "email_sla_hours": null}
+  },
+
+  "flags": {
+    "GREEN": {"label": "Review cadence", "color": "Green", "outlook_category": "Review Cadence (Green)", "applies_to": "calendar"}
+  },
+
+  "cadences": {
+    "WKLY": "Weekly", "BIWK": "Every other week", "MTHLY": "Monthly", "QTR": "Quarterly", "ANNL": "Annual", "ONE": "One-off"
+  },
+
+  "email_actions": {
+    "DECIDE":  {"label": "Decision needed from the recipient", "needs_reply": true},
+    "APPROVE": {"label": "Sign-off or approval needed", "needs_reply": true},
+    "ACT":     {"label": "Task for the recipient", "needs_reply": true},
+    "REVIEW":  {"label": "Read and comment", "needs_reply": true},
+    "SCHED":   {"label": "Scheduling request (creates or moves an invite)", "needs_reply": true},
+    "CONF":    {"label": "Confirmation (travel booking, meeting confirmed, receipt)", "needs_reply": false},
+    "FYI":     {"label": "Information only", "needs_reply": false}
+  },
+
+  "types": {
+    "1x1":   {"label": "One-on-one", "class": "1:1", "family": "People", "owner_dept": "ALL"},
+    "INT":   {"label": "Internal meeting", "class": "Internal", "family": "Internal", "owner_dept": "ALL"},
+    "ADM":   {"label": "Admin / EA", "class": "Internal", "family": "Internal", "owner_dept": "EXO"},
+    "ALLH":  {"label": "All-hands / town hall", "class": "Internal", "family": "Internal", "owner_dept": "EXO"},
+    "TRNG":  {"label": "Training / enablement", "class": "Internal", "family": "People", "owner_dept": "TAL"},
+    "PCO":   {"label": "Portfolio company operating meeting", "class": "Portfolio", "family": "Portfolio", "owner_dept": "POR"},
+    "MBR":   {"label": "Monthly business review", "class": "Portfolio", "family": "Portfolio", "owner_dept": "POR"},
+    "BRD":   {"label": "Board of directors", "class": "Portfolio", "family": "Governance", "owner_dept": "POR"},
+    "SITE":  {"label": "Site visit", "class": "Portfolio", "family": "Portfolio", "owner_dept": "POR"},
+    "DEAL":  {"label": "New-deal work", "class": "Deal", "family": "Investing", "owner_dept": "INV"},
+    "IC":    {"label": "Investment / valuation committee item", "class": "Internal", "family": "Governance", "owner_dept": "INV"},
+    "LP":    {"label": "Limited partner / investor", "class": "External", "family": "Investors", "owner_dept": "IR"},
+    "EXT":   {"label": "External (bankers, vendors, dinners)", "class": "External", "family": "External", "owner_dept": "ALL"},
+    "HIRE":  {"label": "Candidate interview", "class": "External", "family": "People", "owner_dept": "TAL"},
+    "FIN":   {"label": "Finance close, budget, reporting", "class": "Internal", "family": "Finance", "owner_dept": "FIN"},
+    "LGL":   {"label": "Legal / compliance review", "class": "Internal", "family": "Legal", "owner_dept": "LEG"},
+    "IT":    {"label": "Systems, security, vendor IT", "class": "Internal", "family": "Operations", "owner_dept": "OPS"},
+    "FOCUS": {"label": "Heads-down block", "class": "Heads-Down", "family": "Time", "owner_dept": "ALL"},
+    "FLT":   {"label": "Flight (topic = ORIG>DEST Carrier####)", "class": "Travel", "family": "Travel", "owner_dept": "ALL"},
+    "GND":   {"label": "Ground transport (topic = Car A to B)", "class": "Travel", "family": "Travel", "owner_dept": "ALL"},
+    "HTL":   {"label": "Hotel night (all-day event)", "class": "Travel", "family": "Travel", "owner_dept": "ALL"},
+    "RAIL":  {"label": "Train", "class": "Travel", "family": "Travel", "owner_dept": "ALL"},
+    "PTO":   {"label": "Paid time off / holiday", "class": "Out of office", "family": "Time", "owner_dept": "ALL"}
+  },
+
+  "entities": {
+    "REDR": {"name": "Redrock Capital", "kind": "firm", "hq_city": "New York"},
+    "HALC": {"name": "Halcyon Health Systems", "kind": "portfolio", "hq_city": "Nashville"},
+    "IRON": {"name": "Ironvale Manufacturing", "kind": "portfolio", "hq_city": "Cleveland"},
+    "BRWT": {"name": "Brightwater Logistics", "kind": "portfolio", "hq_city": "Charlotte"},
+    "KEST": {"name": "Kestrel Software", "kind": "portfolio", "hq_city": "Austin"},
+    "SMRF": {"name": "Summit Ridge Foods", "kind": "portfolio", "hq_city": "Minneapolis"},
+    "NRTH": {"name": "Northlake Energy Services", "kind": "portfolio", "hq_city": "Houston"},
+    "PROS": {"name": "Prospect (pre-LOI target, use META Project=codename)", "kind": "prospect", "hq_city": null},
+    "VEND": {"name": "Vendor / service provider", "kind": "external", "hq_city": null}
+  },
+
+  "departments": {
+    "EXO": {"name": "Executive Office", "head_role": "Managing Partner"},
+    "INV": {"name": "Investment / Deal Team", "head_role": "Partner, Deal Team"},
+    "POR": {"name": "Portfolio Operations", "head_role": "Head of Portfolio Operations"},
+    "FIN": {"name": "Finance", "head_role": "Finance Partner / CFO"},
+    "IR":  {"name": "Investor Relations", "head_role": "Head of IR"},
+    "TAL": {"name": "Talent", "head_role": "Talent Partner"},
+    "LEG": {"name": "Legal & Compliance", "head_role": "General Counsel"},
+    "OPS": {"name": "Firm Operations & IT", "head_role": "COO"}
+  },
+
+  "meta_block": {
+    "prefix": "[META]",
+    "separator": "; ",
+    "keys": {
+      "v":           {"required": true,  "desc": "Taxonomy version, e.g. 1.0"},
+      "Dept":        {"required": true,  "desc": "Department code of the organizer (departments)"},
+      "Owner":       {"required": true,  "desc": "Accountable person (organizer or meeting owner)"},
+      "Priority":    {"required": true,  "desc": "Same tier as the subject"},
+      "Cadence":     {"required": true,  "desc": "Same cadence as the subject"},
+      "SeriesID":    {"required": false, "desc": "Stable id for a recurring series (register key)"},
+      "Delegate":    {"required": false, "desc": "Named cover, or Reschedule / Written update / Watch recording"},
+      "Project":     {"required": false, "desc": "Deal or initiative codename, joins email, invite, docs and Teams"},
+      "Decision":    {"required": false, "desc": "Y if a decision is expected in the meeting"},
+      "PreRead":     {"required": false, "desc": "Link to the pre-read"},
+      "Conf":        {"required": false, "desc": "Confidentiality: Public / Internal / Restricted / MNPI"},
+      "TripPurpose": {"required": false, "desc": "Travel only: why the trip exists"},
+      "Destination": {"required": false, "desc": "Travel only: destination city"},
+      "Booking":     {"required": false, "desc": "Travel only: confirmation code"},
+      "Agent":       {"required": false, "desc": "Comma-separated agent tags that may act on the item, e.g. lookahead,travel-check"}
+    }
+  }
+}

@@ -1,0 +1,42 @@
+series_id,subject,owner,priority,outlook_category,type_class,frequency,days,start_time,duration_min,week_rule,delegate,location,cadence_review
+R01,P1 | INT | REDR | Investment Committee | WKLY,Elena Marchetti,P1,P1 Can't Miss (Red),Internal,Weekly,Mon,08:00,120,Every week (1–5),None - chair,"Redrock HQ - 38th Fl Boardroom, New York",N
+R02,P2 | INT | REDR | Portfolio Ops Stand-up | WKLY,Elena Marchetti,P2,P2 Can Miss - Delegate OK (Orange),Internal,Weekly,Mon,10:30,30,Every week (1–5),Priyanka Shah,Microsoft Teams Meeting,N
+R03,P1 | PCO | BRWT | 100-Day Plan Steering Committee | WKLY,Leo Kaminski,P1,P1 Can't Miss (Red),Portfolio,Weekly,Mon,13:00,60,Every week (1–5),Priyanka Shah,Microsoft Teams Meeting,N
+R04,P1 | INT | REDR | Partners Meeting | WKLY,David Asante,P1,P1 Can't Miss (Red),Internal,Weekly,Tue,07:30,60,Every week (1–5),None,"Redrock HQ - 38th Fl Boardroom, New York",N
+R05,P1 | 1x1 | HALC | CEO 1:1 - Marcus Delaney | WKLY,Elena Marchetti,P1,P1 Can't Miss (Red),1:1,Weekly,Tue,09:00,45,Every week (1–5),Reschedule same week,Microsoft Teams Meeting,N
+R06,P2 | PCO | IRON | Value Creation Plan Sync | WKLY,Tessa McAllister,P2,P2 Can Miss - Delegate OK (Orange),Portfolio,Weekly,Tue,14:00,60,Every week (1–5),Priyanka Shah,Microsoft Teams Meeting,N
+R07,P3 | INT | REDR | LP Relations Sync | WKLY,Camille Durand,P3,P3 Can Schedule Over (Mustard),Internal,Weekly,Tue,16:00,30,Every week (1–5),Written update,Microsoft Teams Meeting,Y
+R08,P1 | 1x1 | IRON | CEO 1:1 - Priya Raman | WKLY,Elena Marchetti,P1,P1 Can't Miss (Red),1:1,Weekly,Wed,09:00,45,Every week (1–5),Reschedule same week,Microsoft Teams Meeting,N
+R09,P2 | DEAL | REDR | Deal Pipeline Review | WKLY,Ana Ruiz,P2,P2 Can Miss - Delegate OK (Orange),Deal,Weekly,Wed,11:00,60,Every week (1–5),Isaac Novak,"Redrock HQ - 38th Fl Boardroom, New York",N
+R10,P2 | INT | REDR | Operating Partners Roundtable | WKLY,Elena Marchetti,P2,P2 Can Miss - Delegate OK (Orange),Internal,Weekly,Wed,14:00,60,Every week (1–5),Mei Tanaka,"Redrock HQ - 38th Fl Boardroom, New York",N
+R11,P1 | 1x1 | KEST | CEO 1:1 - Sofia Lindqvist | WKLY,Elena Marchetti,P1,P1 Can't Miss (Red),1:1,Weekly,Wed,16:00,30,Every week (1–5),Reschedule same week,Microsoft Teams Meeting,N
+R12,P1 | 1x1 | BRWT | CEO 1:1 - Jonah Whitfield | WKLY,Elena Marchetti,P1,P1 Can't Miss (Red),1:1,Weekly,Thu,09:00,45,Every week (1–5),Reschedule same week,Microsoft Teams Meeting,N
+R13,P3 | PCO | KEST | Product & GTM Review | WKLY,Nadia Farouk,P3,P3 Can Schedule Over (Mustard),Portfolio,Weekly,Thu,13:00,60,Every week (1–5),Priyanka Shah,Microsoft Teams Meeting,Y
+R14,P2 | 1x1 | NRTH | CEO Check-in - Hannah Brookes | WKLY,Elena Marchetti,P2,P2 Can Miss - Delegate OK (Orange),1:1,Weekly,Thu,15:30,30,Every week (1–5),Mei Tanaka,Microsoft Teams Meeting,N
+R15,P2 | 1x1 | SMRF | CEO Check-in - Gabriel Ortiz | WKLY,Elena Marchetti,P2,P2 Can Miss - Delegate OK (Orange),1:1,Weekly,Fri,09:00,30,Every week (1–5),Ana Ruiz,Microsoft Teams Meeting,N
+R16,P2 | PCO | HALC | CFO Cash & KPI Review | WKLY,Owen Patel,P2,P2 Can Miss - Delegate OK (Orange),Portfolio,Weekly,Fri,10:00,45,Every week (1–5),Samuel Greer,Microsoft Teams Meeting,N
+R17,P1 | 1x1 | REDR | Elena / David 1:1 | WKLY,David Asante,P1,P1 Can't Miss (Red),1:1,Weekly,Fri,11:30,30,Every week (1–5),None,"Redrock HQ - 38th Fl Boardroom, New York",N
+R18,P2 | ADM | REDR | EA Huddle - Calendar & Priorities | WKLY,Jordan Blake,P2,P2 Can Miss - Delegate OK (Orange),Internal,Weekly,Mon/Wed/Fri,07:45,15,Every week (1–5),Async email,Elena's office,N
+R19,P3 | INT | REDR | Portfolio CHRO Council | BIWK,Mei Tanaka,P3,P3 Can Schedule Over (Mustard),Internal,Biweekly,Thu,11:00,60,Every other week (Week A); first Jul 2,Mei Tanaka,Microsoft Teams Meeting,Y
+R20,P2 | PCO | SMRF | Operations Review | BIWK,Victor Hale,P2,P2 Can Miss - Delegate OK (Orange),Portfolio,Biweekly,Tue,10:30,60,Every other week (Week A); first Jul 14,Ana Ruiz,Microsoft Teams Meeting,N
+R21,P3 | PCO | NRTH | Safety & Operations Review | BIWK,Rafael Dominguez,P3,P3 Can Schedule Over (Mustard),Portfolio,Biweekly,Wed,10:00,45,Every other week (Week B); first Jul 8,Mei Tanaka,Microsoft Teams Meeting,N
+R22,P3 | PCO | KEST | Engineering Roadmap Review | BIWK,Arjun Mehta,P3,P3 Can Schedule Over (Mustard),Portfolio,Biweekly,Tue,15:00,45,Every other week (Week B); first Jul 7,Priyanka Shah,Microsoft Teams Meeting,Y
+R23,P2 | PCO | HALC | Add-on Integration PMO | BIWK,Laura Kim,P2,P2 Can Miss - Delegate OK (Orange),Portfolio,Biweekly,Thu,14:00,60,Every other week (Week B); first Jul 9,Isaac Novak,Microsoft Teams Meeting,N
+R24,P3 | 1x1 | REDR | Elena / Ana Development 1:1 | BIWK,Elena Marchetti,P3,P3 Can Schedule Over (Mustard),1:1,Biweekly,Fri,14:00,30,Every other week (Week B); first Jul 10,Reschedule,Elena's office,N
+R25,P3 | PCO | BRWT | Pricing Working Group | BIWK,Derek Song,P3,P3 Can Schedule Over (Mustard),Portfolio,Biweekly,Wed,15:00,45,Every other week (Week A); first Jul 1,Priyanka Shah,Microsoft Teams Meeting,Y
+R26,P1 | MBR | HALC | Monthly Business Review | MTHLY,Marcus Delaney,P1,P1 Can't Miss (Red),Portfolio,Monthly,Tue,13:00,90,Week 1 (1st Tue),Samuel Greer,Microsoft Teams Meeting,N
+R27,P1 | MBR | IRON | Monthly Business Review | MTHLY,Priya Raman,P1,P1 Can't Miss (Red),Portfolio,Monthly,Wed,13:00,90,Week 2 (2nd Wed),Priyanka Shah,Microsoft Teams Meeting,N
+R28,P1 | MBR | BRWT | Monthly Business Review | MTHLY,Jonah Whitfield,P1,P1 Can't Miss (Red),Portfolio,Monthly,Thu,14:30,90,Week 2 (2nd Thu),Priyanka Shah,Microsoft Teams Meeting,N
+R29,P2 | MBR | KEST | Monthly Business Review | MTHLY,Sofia Lindqvist,P2,P2 Can Miss - Delegate OK (Orange),Portfolio,Monthly,Tue,13:00,90,Week 3 (3rd Tue),Priyanka Shah,Microsoft Teams Meeting,N
+R30,P2 | MBR | SMRF | Monthly Business Review | MTHLY,Gabriel Ortiz,P2,P2 Can Miss - Delegate OK (Orange),Portfolio,Monthly,Thu,13:30,90,Week 3 (3rd Thu),Ana Ruiz,Microsoft Teams Meeting,N
+R31,P2 | MBR | NRTH | Monthly Business Review | MTHLY,Hannah Brookes,P2,P2 Can Miss - Delegate OK (Orange),Portfolio,Monthly,Wed,13:00,90,Week 4 (4th Wed),Mei Tanaka,Microsoft Teams Meeting,N
+R32,P2 | INT | REDR | Portfolio CFO Forum | MTHLY,Samuel Greer,P2,P2 Can Miss - Delegate OK (Orange),Internal,Monthly,Fri,13:00,60,Week 1 (1st Fri),Samuel Greer,Microsoft Teams Meeting,N
+R33,P1 | INT | REDR | Valuation Committee | MTHLY,Samuel Greer,P1,P1 Can't Miss (Red),Internal,Monthly,Mon,15:00,60,Week 4 (4th Mon),None,"Redrock HQ - 38th Fl Boardroom, New York",N
+R34,P3 | INT | REDR | Firm All-Hands | MTHLY,David Asante,P3,P3 Can Schedule Over (Mustard),Internal,Monthly,Fri,16:00,60,Last week (last Fri),Watch recording,"Redrock HQ - 38th Fl Boardroom, New York",N
+R35,P1 | BRD | HALC | Board of Directors Meeting | QTR,Marcus Delaney,P1,P1 Can't Miss (Red),Portfolio,Quarterly,Thu,09:00,300,Week 3 (3rd Thu) of Jul & Oct,None,"Halcyon Health Systems HQ Boardroom, Nashville",N
+R36,P1 | BRD | IRON | Board of Directors Meeting | QTR,Priya Raman,P1,P1 Can't Miss (Red),Portfolio,Quarterly,Wed,09:00,300,Week 2 (2nd Wed) of Aug & Nov,None,"Ironvale Manufacturing HQ Boardroom, Cleveland",N
+R37,P1 | BRD | BRWT | Board of Directors Meeting | QTR,Jonah Whitfield,P1,P1 Can't Miss (Red),Portfolio,Quarterly,Tue,09:00,300,Week 2 (2nd Tue) of Sep & Dec,None,"Brightwater Logistics HQ Boardroom, Charlotte",N
+R38,P1 | BRD | KEST | Board of Directors Meeting | QTR,Sofia Lindqvist,P1,P1 Can't Miss (Red),Portfolio,Quarterly,Wed,09:00,300,Week 4 (4th Wed) of Jul & Oct,None,"Kestrel Software HQ Boardroom, Austin",N
+R39,P1 | BRD | SMRF | Board of Directors Meeting | QTR,Gabriel Ortiz,P1,P1 Can't Miss (Red),Portfolio,Quarterly,Thu,09:00,300,Week 3 (3rd Thu) of Sep & Dec,None,"Summit Ridge Foods HQ Boardroom, Minneapolis",N
+R40,P1 | BRD | NRTH | Board of Directors Meeting | QTR,Hannah Brookes,P1,P1 Can't Miss (Red),Portfolio,Quarterly,Tue,09:00,300,Week 4 (4th Tue) of Aug & Nov,None,"Northlake Energy Services HQ Boardroom, Houston",N
+R41,P1 | LP | REDR | LP Advisory Committee | QTR,Camille Durand,P1,P1 Can't Miss (Red),External,Quarterly,Thu,10:00,120,Week 2 (2nd Thu) of Sep & Dec,None,"Redrock HQ - 38th Fl Boardroom, New York",N

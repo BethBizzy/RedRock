@@ -1,0 +1,67 @@
+name: Sync calendar look-ahead
+
+# Re-runs the agent on a schedule and publishes the dashboard + Word report to GitHub Pages.
+# One-time setup: Settings -> Pages -> Build and deployment -> Source: "GitHub Actions".
+# Live Outlook data: add repository secrets GRAPH_TENANT_ID, GRAPH_CLIENT_ID, GRAPH_CLIENT_SECRET,
+# GRAPH_USER and set the repository variable REDROCK_SOURCE=graph. Without them it reads the CSV in the repo.
+
+on:
+  schedule:
+    - cron: "*/30 11-23 * * 1-5"   # every 30 min, ~6am-7pm New York time, weekdays
+    - cron: "0 22 * * 0"           # Sunday 5pm ET: the weekly two-week look-ahead
+  push:
+    branches: [main]
+    paths: ["data/**", "redrock_agent/**", "templates/**", "dashboard/**"]
+  workflow_dispatch:
+    inputs:
+      as_of:
+        description: "Report date YYYY-MM-DD (window starts the next day). Blank = today."
+        required: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  run-agent:
+    runs-on: ubuntu-latest
+    env:
+      REDROCK_SOURCE: ${{ vars.REDROCK_SOURCE || 'outlook_csv' }}
+      REDROCK_AS_OF: ${{ inputs.as_of || vars.REDROCK_AS_OF }}
+      GRAPH_TENANT_ID: ${{ secrets.GRAPH_TENANT_ID }}
+      GRAPH_CLIENT_ID: ${{ secrets.GRAPH_CLIENT_ID }}
+      GRAPH_CLIENT_SECRET: ${{ secrets.GRAPH_CLIENT_SECRET }}
+      GRAPH_USER: ${{ secrets.GRAPH_USER }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - name: Run the look-ahead
+        run: python -m redrock_agent run --out build/Lookahead_latest.docx
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lookahead-report
+          path: build/Lookahead_latest.docx
+          retention-days: 30
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dashboard
+
+  deploy:
+    needs: run-agent
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

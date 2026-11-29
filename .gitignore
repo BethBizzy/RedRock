@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+build/
+.pytest_cache/
+.env
+reports/*.docx
+!reports/sample/*.docx

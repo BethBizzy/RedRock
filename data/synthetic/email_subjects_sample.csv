@@ -1,0 +1,19 @@
+received_at,from,to,subject,expected_valid,note
+2026-11-30T07:12,Jordan Blake,Elena Marchetti,P1 | DECIDE | DEAL | REDR | Project Falcon - IC memo sign-off | DUE 2026-12-03,Y,Decision ahead of the IC pre-read
+2026-11-30T08:40,Isaac Novak,Elena Marchetti,P2 | REVIEW | DEAL | REDR | Project Juniper - lender term sheet | DUE 2026-12-09,Y,
+2026-11-30T09:05,Camille Durand,Elena Marchetti,P2 | ACT | LP | REDR | Fund IV update - LP call talking points | DUE 2026-12-01,Y,
+2026-11-30T10:15,Owen Patel,Elena Marchetti;Samuel Greer,P2 | SCHED | PCO | HALC | CFO Cash & KPI Review - move Dec 11 | NONE,Y,Scheduling request that explains the dropped R16 instance
+2026-11-30T11:30,Travel Desk,Jordan Blake,TR | CONF | FLT | REDR | LGA>BOS DL2459 | NONE,Y,Flight confirmation matching the calendar
+2026-11-30T11:31,Travel Desk,Jordan Blake,TR | CONF | HTL | REDR | Boston hotel - 1 night Dec 2 | NONE,Y,
+2026-11-30T11:33,Travel Desk,Jordan Blake,TR | CONF | GND | REDR | Car Elena's office to LGA - Dec 2 4:15 PM | NONE,Y,
+2026-11-30T12:02,Travel Desk,Jordan Blake,TR | CONF | FLT | BRWT | LGA>CLT UA2533 | NONE,Y,Charlotte flight confirmed but no hotel confirmation arrives
+2026-11-30T13:20,Jonah Whitfield,Elena Marchetti,P1 | REVIEW | BRD | BRWT | Q4 board book | DUE 2026-12-04,Y,
+2026-11-30T14:45,Mei Tanaka,Elena Marchetti,P3 | FYI | INT | REDR | CHRO Council notes - Dec 3 skipped | NONE,Y,
+2026-11-30T15:10,Marcus Delaney,Elena Marchetti,RE: P2 | SCHED | SITE | HALC | Add-on site visit Nashville Dec 14 | NONE,Y,Reply keeps the RE: prefix
+2026-11-30T16:00,Rachel Stein,Elena Marchetti,P2 | APPROVE | LGL | REDR | Side letter comments - Fund IV | DUE 2026-12-11,Y,
+2026-12-01T07:55,Priyanka Shah,Elena Marchetti,P2 | FYI | MBR | HALC | MBR summary - 3 bullets | NONE,Y,Delegate summary after covering a meeting
+2026-12-01T09:12,Ana Ruiz,Elena Marchetti,Quick question on Summit Ridge,N,No convention: agents can only guess
+2026-12-01T10:30,Grant Whitaker,Elena Marchetti,P2 | ACT | PCO | IRON | Plant capex request | NONE,N,ACT without a DUE date
+2026-12-01T11:45,Vendor,Elena Marchetti,P3 | FYI | EXT | ACME | Procurement platform demo | NONE,N,ACME is not a registered entity (use VEND)
+2026-12-01T13:00,Tomás Reyes,Elena Marchetti,P2 | REVIEW | DEAL | PROS | Project Orchid - teaser | DUE 2026-12-04,Y,Prospect code plus project codename
+2026-12-01T15:20,Laura Kim,Elena Marchetti;Isaac Novak,FW: P2 | REVIEW | PCO | HALC | Add-on integration PMO status | DUE 2026-12-10,Y,

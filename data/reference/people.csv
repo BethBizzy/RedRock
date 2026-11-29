@@ -1,0 +1,30 @@
+name,role,entity_code,dept,email,is_executive_cover
+Elena Marchetti,Managing Partner & Head of Portfolio Operations,REDR,EXO,elena.marchetti@redrockcap.example,0
+Jordan Blake,Executive Assistant to Elena Marchetti,REDR,EXO,jordan.blake@redrockcap.example,0
+David Asante,Founding Partner,REDR,EXO,david.asante@redrockcap.example,1
+Isaac Novak,"Partner, Deal Team",REDR,INV,isaac.novak@redrockcap.example,1
+Samuel Greer,Finance Partner / CFO,REDR,FIN,samuel.greer@redrockcap.example,1
+Mei Tanaka,Talent Partner,REDR,TAL,mei.tanaka@redrockcap.example,1
+Priyanka Shah,"Vice President, Portfolio Operations",REDR,POR,priyanka.shah@redrockcap.example,1
+Ana Ruiz,Principal,REDR,INV,ana.ruiz@redrockcap.example,1
+Camille Durand,Head of Investor Relations,REDR,IR,camille.durand@redrockcap.example,1
+Rachel Stein,General Counsel,REDR,LEG,rachel.stein@redrockcap.example,0
+Grant Whitaker,Operating Partner,REDR,POR,grant.whitaker@redrockcap.example,0
+Tomás Reyes,Associate,REDR,INV,tomas.reyes@redrockcap.example,0
+Marcus Delaney,CEO,HALC,,marcus.delaney@halcyonhealth.example,0
+Owen Patel,CFO,HALC,,owen.patel@halcyonhealth.example,0
+Laura Kim,VP Integration,HALC,,laura.kim@halcyonhealth.example,0
+Priya Raman,CEO,IRON,,priya.raman@ironvale.example,0
+Tessa McAllister,COO,IRON,,tessa.mcallister@ironvale.example,0
+Jonah Whitfield,CEO,BRWT,,jonah.whitfield@brightwater.example,0
+Leo Kaminski,Chief Transformation Officer,BRWT,,leo.kaminski@brightwater.example,0
+Derek Song,VP Pricing,BRWT,,derek.song@brightwater.example,0
+Sofia Lindqvist,CEO,KEST,,sofia.lindqvist@kestrelsoft.example,0
+Nadia Farouk,Chief Revenue Officer,KEST,,nadia.farouk@kestrelsoft.example,0
+Arjun Mehta,CTO,KEST,,arjun.mehta@kestrelsoft.example,0
+Ben Okoro,VP Customer Success,KEST,,ben.okoro@kestrelsoft.example,0
+Gabriel Ortiz,CEO,SMRF,,gabriel.ortiz@summitridge.example,0
+Victor Hale,COO,SMRF,,victor.hale@summitridge.example,0
+Hannah Brookes,CEO,NRTH,,hannah.brookes@northlake.example,0
+Rafael Dominguez,VP Safety & Operations,NRTH,,rafael.dominguez@northlake.example,0
+Paul Ferreira,Executive Search Partner (external),EXT,,paul.ferreira@search-partners.example,0
